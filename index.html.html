@@ -149,7 +149,7 @@ function cdLine(c){const n=dleft((c.f||{}).prova);return n!==null&&n>=0?' · Pro
 function stats(u,c){const LC=u.log.filter(l=>lc(l)==c.id),subs=c.materias.flatMap(m=>m.subs),dn=subs.filter(x=>u.done[x.id]).length,wk=weekDays().map(ds),ok=sum(LC,'ok'),er=sum(LC,'err'),t=ds(new Date());
 const S=(i,l,v,e)=>`<div class="st"><span class="ic">${i}</span><div><small>${l}</small><b>${v}</b>${e?`<em>${e}</em>`:''}</div></div>`;
 return `<div class="sts">${S('⏱','Hoje',fmt(sum(LC.filter(l=>l.d==t),'secs')))}${S('📅','Esta semana',fmt(sum(LC.filter(l=>wk.includes(l.d)),'secs')))}${S('✅','Tópicos concluídos',dn+'/'+subs.length,subs.length?Math.round(dn/subs.length*100)+'% do edital':'')}${S('🎯','Aproveitamento',ok+er?Math.round(ok/(ok+er)*100)+'%':'—',(ok+er)+' questões')}</div>`}
-function planKey(c,i){return c.id+':'+i}
+function planKey(c,i){return (typeof c==='string'?c:c.id)+':'+i}
 function dayPlan(c,i){const v=(U().plan||{})[planKey(c,i)];return !v?[]:Array.isArray(v)?v:[v]}
 function togglePlanSubject(c,i,mid,add){const u=U(),k=planKey(c,i),a=dayPlan(c,i).filter(x=>x!==mid);if(add)a.push(mid);u.plan=u.plan||{};u.plan[k]=a;save();render()}
 function setDayGoal(c,i,v){const u=U();u.goals=u.goals||{};u.goals[planKey(c,i)]=Math.max(0,Math.min(24,Number(v)||0));save();render()}
